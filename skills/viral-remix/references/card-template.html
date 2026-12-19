@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --panel: #F4F1EC;
+    --border: #E5E0D8;
+    --ink: #1A1A1A;
+    --muted: #5C5852;
+    --accent: #D3653C;
+    --accent-soft: rgba(211, 101, 60, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  }
+  .card {
+    width: 1080px;
+    height: 1920px;
+    padding: 58px 66px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'SF Mono', 'Consolas', 'PingFang SC', monospace;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .top-brand { color: var(--ink); font-weight: 700; }
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+  }
+  .hero-left { display: flex; align-items: baseline; gap: 22px; min-width: 0; }
+  .num {
+    font-family: 'Songti SC', 'Source Han Serif SC', Georgia, serif;
+    font-size: 112px;
+    line-height: 152px;
+    font-weight: 900;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  h1 {
+    font-family: 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', serif;
+    font-size: 62px;
+    line-height: 90px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .subtitle {
+    font-size: 26px;
+    line-height: 38px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 6px;
+  }
+  .badge {
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge::before { content: '• '; color: var(--accent); }
+  .intro {
+    font-size: 25px;
+    line-height: 40px;
+    color: #2E2C29;
+    margin-bottom: 24px;
+  }
+  .diagram-box {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 26px;
+    margin-bottom: 24px;
+  }
+  .section-kicker {
+    font-family: 'SF Mono', 'Consolas', 'PingFang SC', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .mini-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .mini-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .mini-title { font-size: 25px; font-weight: 700; }
+  .mini-tag {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 16px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px 10px;
+  }
+  .mini-body { font-size: 22px; line-height: 34px; color: var(--muted); }
+  .steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+  .step-row { display: flex; align-items: center; gap: 16px; font-size: 24px; line-height: 36px; }
+  .step-idx {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 24px;
+  }
+  .list-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .list-col li { font-size: 22px; line-height: 34px; color: #2B2926; }
+  .ok::before { content: '✓ '; color: var(--accent); font-weight: 800; }
+  .no::before { content: '× '; color: #8A847B; font-weight: 800; }
+  .rule-box {
+    background: var(--panel);
+    border-left: 6px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 22px 26px;
+    font-size: 25px;
+    line-height: 38px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .prompt-box {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+    font-family: 'SF Mono', 'Consolas', 'PingFang SC', monospace;
+    font-size: 22px;
+    line-height: 36px;
+    color: #201E1C;
+    white-space: pre-wrap;
+  }
+  footer {
+    border-top: 1.5px solid var(--border);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'SF Mono', 'Consolas', 'PingFang SC', monospace;
+    font-size: 19px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="card" id="root"></div>
+<script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+
+function safeAccent(value) {
+  return (typeof value === 'string' && HEX_COLOR_RE.test(value.trim())) ? value.trim() : '#D3653C';
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function svgEl(tag, attrs, text) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    node.setAttribute(k, String(v));
+  }
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function buildFlowSvg(flow, accent) {
+  const labels = [
+    (Array.isArray(flow) && flow[0]) ? String(flow[0]) : '输入数据',
+    (Array.isArray(flow) && flow[1]) ? String(flow[1]) : '模板渲染',
+    (Array.isArray(flow) && flow[2]) ? String(flow[2]) : '自检导出',
+  ];
+  const svg = svgEl('svg', { width: 896, height: 140, viewBox: '0 0 896 140' });
+
+  const boxes = [
+    { x: 10, w: 244, fill: '#FFFFFF', opacity: '1', stroke: '#BDB6AC', sw: '2', fw: '600', text: labels[0] },
+    { x: 306, w: 284, fill: accent, opacity: '0.16', stroke: accent, sw: '2.2', fw: '700', text: labels[1] },
+    { x: 642, w: 244, fill: '#FFFFFF', opacity: '1', stroke: '#BDB6AC', sw: '2', fw: '600', text: labels[2] },
+  ];
+  const arrows = [
+    { x1: 254, x2: 292 },
+    { x1: 590, x2: 628 },
+  ];
+
+  for (const b of boxes) {
+    const g = svgEl('g', { class: 'diagram-node' });
+    g.appendChild(svgEl('rect', {
+      x: b.x, y: 40, width: b.w, height: 60, rx: 12,
+      fill: b.fill, 'fill-opacity': b.opacity, stroke: b.stroke, 'stroke-width': b.sw
+    }));
+    g.appendChild(svgEl('text', {
+      x: b.x + b.w / 2, y: 78, 'text-anchor': 'middle',
+      'font-size': 21, 'font-weight': b.fw, fill: '#1A1A1A'
+    }, b.text));
+    svg.appendChild(g);
+  }
+  for (const a of arrows) {
+    svg.appendChild(svgEl('line', { x1: a.x1, y1: 70, x2: a.x2, y2: 70, stroke: '#7A7369', 'stroke-width': 2.5 }));
+    svg.appendChild(svgEl('polygon', { points: `${a.x2},63 ${a.x2 + 14},70 ${a.x2},77`, fill: '#7A7369' }));
+  }
+  return svg;
+}
+
+window.renderCard = function({ meta, card, index, total }) {
+  const safeMeta = meta || {};
+  const safeCard = card || {};
+  const accent = safeAccent(safeMeta.accent);
+  document.documentElement.style.setProperty('--accent', accent);
+
+  const pageNum = String(index).padStart(2, '0');
+  const totalStr = String(total).padStart(2, '0');
+
+  const root = document.getElementById('root');
+  root.replaceChildren();
+
+  const main = el('div', 'card-body');
+
+  const topMeta = el('div', 'top-meta');
+  topMeta.appendChild(el('span', 'top-brand', safeMeta.brand || 'VIRAL REMIX'));
+  topMeta.appendChild(el('span', '', `${safeMeta.series || '速查卡'} / ${pageNum} / ${totalStr}`));
+  main.appendChild(topMeta);
+
+  const hero = el('div', 'hero');
+  const heroLeft = el('div', 'hero-left');
+  heroLeft.appendChild(el('div', 'num', pageNum));
+  const titleWrap = el('div', '');
+  titleWrap.appendChild(el('h1', '', safeCard.title || ''));
+  titleWrap.appendChild(el('div', 'subtitle', safeCard.subtitle || ''));
+  heroLeft.appendChild(titleWrap);
+  hero.appendChild(heroLeft);
+  hero.appendChild(el('div', 'badge', safeCard.badge || '实操'));
+  main.appendChild(hero);
+
+  main.appendChild(el('p', 'intro', safeCard.intro || ''));
+
+  const diagramBox = el('div', 'diagram-box');
+  diagramBox.appendChild(el('div', 'section-kicker', 'STRUCTURE DIAGRAM'));
+  diagramBox.appendChild(buildFlowSvg(safeCard.flow, accent));
+  main.appendChild(diagramBox);
+
+  const twoCol = el('div', 'two-col');
+  for (const c of (safeCard.columns || [])) {
+    const mini = el('div', 'mini-card');
+    const head = el('div', 'mini-head');
+    head.appendChild(el('span', 'mini-title', c.title || ''));
+    head.appendChild(el('span', 'mini-tag', c.tag || ''));
+    mini.appendChild(head);
+    mini.appendChild(el('div', 'mini-body', c.desc || ''));
+    twoCol.appendChild(mini);
+  }
+  main.appendChild(twoCol);
+
+  main.appendChild(el('div', 'section-kicker', '— 怎么做'));
+  const steps = el('div', 'steps');
+  (safeCard.steps || []).forEach((s, i) => {
+    const row = el('div', 'step-row');
+    row.appendChild(el('span', 'step-idx', i + 1));
+    row.appendChild(el('span', '', s));
+    steps.appendChild(row);
+  });
+  main.appendChild(steps);
+
+  const doDont = el('div', 'do-dont');
+  const okCol = el('div', 'list-col');
+  okCol.appendChild(el('div', 'section-kicker', '— 适用'));
+  const okUl = el('ul', '');
+  for (const x of (safeCard.use_when || [])) okUl.appendChild(el('li', 'ok', x));
+  okCol.appendChild(okUl);
+  doDont.appendChild(okCol);
+
+  const noCol = el('div', 'list-col');
+  noCol.appendChild(el('div', 'section-kicker', '— 避坑'));
+  const noUl = el('ul', '');
+  for (const x of (safeCard.avoid_when || [])) noUl.appendChild(el('li', 'no', x));
+  noCol.appendChild(noUl);
+  doDont.appendChild(noCol);
+  main.appendChild(doDont);
+
+  main.appendChild(el('div', 'section-kicker', '— 记住这一条'));
+  main.appendChild(el('div', 'rule-box', safeCard.rule || ''));
+
+  main.appendChild(el('div', 'section-kicker', '— 指令 · 可直接复制'));
+  main.appendChild(el('pre', 'prompt-box', safeCard.prompt || ''));
+
+  const footer = el('footer', '');
+  footer.appendChild(el('span', '', safeMeta.footer || 'viral-remix-skill'));
+  footer.appendChild(el('span', '', `${pageNum} / ${totalStr}`));
+
+  root.appendChild(main);
+  root.appendChild(footer);
+};
+</script>
+</body>
+</html>

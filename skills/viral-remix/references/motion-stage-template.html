@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'SF Pro Display', 'Microsoft YaHei', sans-serif;
+    color: #111317;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #stage {
+    width: 1920px;
+    height: 1080px;
+    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-shrink: 0;
+  }
+  .bubble {
+    background: #2E6CF6;
+    color: #FFFFFF;
+    font-size: 54px;
+    font-weight: 600;
+    padding: 32px 46px;
+    border-radius: 36px;
+    box-shadow: 0 18px 45px rgba(46, 108, 246, 0.22);
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  .pill {
+    background: #FFFFFF;
+    border: 2px solid #E5E7EB;
+    color: #1F2937;
+    font-size: 36px;
+    padding: 20px 34px;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="b1" class="bubble">纯代码确定性渲染示例</div>
+    <div id="p1" class="pill">● 按 window.renderAt(t) 逐帧精确驱动</div>
+  </div>
+<script>
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+
+  function fitStage() {
+    const stage = document.getElementById('stage');
+    const sx = window.innerWidth / 1920;
+    const sy = window.innerHeight / 1080;
+    const scale = Math.min(sx, sy);
+    stage.style.transform = `scale(${scale})`;
+  }
+  fitStage();
+  window.addEventListener('resize', fitStage);
+
+  window.renderAt = function(t) {
+    if (typeof t !== 'number' || !Number.isFinite(t)) {
+      throw new RangeError('window.renderAt(t) requires a finite timestamp in seconds');
+    }
+    fitStage();
+    const b1 = document.getElementById('b1');
+    const p1 = document.getElementById('p1');
+    const pb = easeOut(clamp((t - 0.2) / 0.6, 0, 1));
+    b1.style.opacity = String(pb);
+    b1.style.transform = `translateY(${(1 - pb) * 28}px) scale(${0.96 + 0.04 * pb})`;
+
+    const pp = easeOut(clamp((t - 0.9) / 0.5, 0, 1));
+    p1.style.opacity = String(pp);
+    p1.style.transform = `translateY(${(1 - pp) * 20}px)`;
+  };
+</script>
+</body>
+</html>

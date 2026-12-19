@@ -1,0 +1,6 @@
+interface:
+  display_name: "Viral Finder · 找真爆款"
+  short_description: "跨池生成找矿检索式，用先验滚动中位数 R≥5 与藏赞比≥1.5 踢掉假爆款，过三问脱皮输出标准复刻单"
+  default_prompt: "用 $viral-finder 帮我找值得复刻的爆款样板：先生成跨池检索式或跑 score_virals.py 筛掉大号假爆款，再帮我过三问脱皮输出 remix_brief.json。"
+policy:
+  allow_implicit_invocation: true

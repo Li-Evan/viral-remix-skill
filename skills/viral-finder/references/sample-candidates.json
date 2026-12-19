@@ -1,0 +1,49 @@
+{
+  "posts": [
+    {"id": "h01", "author": "@indie_builder", "created_at": "2026-09-01T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 2100, "likes": 32, "bookmarks": 40, "title": "历史基线帖 01"},
+    {"id": "h02", "author": "@indie_builder", "created_at": "2026-09-04T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 1950, "likes": 28, "bookmarks": 35, "title": "历史基线帖 02"},
+    {"id": "h03", "author": "@indie_builder", "created_at": "2026-09-08T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 2400, "likes": 39, "bookmarks": 48, "title": "历史基线帖 03"},
+    {"id": "h04", "author": "@indie_builder", "created_at": "2026-09-12T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 1800, "likes": 24, "bookmarks": 30, "title": "历史基线帖 04"},
+    {"id": "h05", "author": "@indie_builder", "created_at": "2026-09-16T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 2250, "likes": 35, "bookmarks": 44, "title": "历史基线帖 05"},
+    {"id": "h06", "author": "@indie_builder", "created_at": "2026-09-20T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 2050, "likes": 30, "bookmarks": 38, "title": "历史基线帖 06"},
+    {"id": "h07", "author": "@indie_builder", "created_at": "2026-09-24T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 2300, "likes": 37, "bookmarks": 50, "title": "历史基线帖 07"},
+    {"id": "h08", "author": "@indie_builder", "created_at": "2026-09-28T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 1900, "likes": 26, "bookmarks": 32, "title": "历史基线帖 08"},
+    {"id": "h09", "author": "@indie_builder", "created_at": "2026-10-02T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 2150, "likes": 33, "bookmarks": 41, "title": "历史基线帖 09"},
+    {"id": "h10", "author": "@indie_builder", "created_at": "2026-10-06T10:00:00Z", "content_type": "cards", "followers": 4200, "views": 2000, "likes": 31, "bookmarks": 39, "title": "历史基线帖 10"},
+    {
+      "id": "breakout_s",
+      "author": "@indie_builder",
+      "created_at": "2026-10-12T10:00:00Z",
+      "content_type": "cards",
+      "followers": 4200,
+      "views": 68000,
+      "likes": 620,
+      "bookmarks": 1680,
+      "title": "6 张架构速查卡拆解 AI 工作流设计模式（低粉高倍率 S 档黑马）"
+    },
+    {
+      "id": "big_account_routine",
+      "author": "@mega_account",
+      "created_at": "2026-10-12T10:00:00Z",
+      "content_type": "cards",
+      "followers": 520000,
+      "views": 180000,
+      "baseline_median": 160000,
+      "likes": 2100,
+      "bookmarks": 450,
+      "title": "大号日常吐槽帖（绝对赞高但 R=1.12 且藏赞比 0.21，直接淘汰）"
+    },
+    {
+      "id": "big_account_template",
+      "author": "@design_systems_lab",
+      "created_at": "2026-10-12T10:00:00Z",
+      "content_type": "cards",
+      "followers": 180000,
+      "views": 590000,
+      "baseline_median": 220000,
+      "likes": 3500,
+      "bookmarks": 9800,
+      "title": "8 页 Agent 设计模式速查卡（R=2.68 但藏赞比 2.80，归入 B_structure_template 参考模板）"
+    }
+  ]
+}

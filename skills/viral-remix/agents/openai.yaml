@@ -1,0 +1,6 @@
+interface:
+  display_name: "Viral Remix · 代码复刻爆款"
+  short_description: "把高收藏多页知识卡与 UI 动效短片编译成数据与版式分离、帧级可控且自带 DOM/看片自检的本地源码工程"
+  default_prompt: "用 $viral-remix 把这份参考爆款编译成可编辑的本地代码模板，跑完溢出体检或双轮看片自检后再输出最终高清成品。"
+policy:
+  allow_implicit_invocation: true
